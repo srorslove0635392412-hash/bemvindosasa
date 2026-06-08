@@ -1,1 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Niazi Chohfi Têxtil | Qualidade em Tecidos</title>
+    
+    <!-- Bootstrap 5 + Icons + Favicon -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Favicon gerado inline (ícone de tecido/linha) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2342227a'/%3E%3Cpath d='M30 25 L70 25 L75 40 L70 55 L30 55 L25 40 Z' fill='%23f5e6d3' stroke='%23d4af37' stroke-width='2'/%3E%3Cpath d='M35 35 L65 35 M35 45 L65 45' stroke='%23995533' stroke-width='2'/%3E%3Ccircle cx='50' cy='65' r='10' fill='%23e6b422'/%3E%3Ctext x='50' y='82' font-size='12' text-anchor='middle' fill='%23ffffff' font-weight='bold'%3ENT%3C/text%3E%3C/svg%3E">
+    
+    <style>
+        /* CUSTOM STYLES - complemento ao Bootstrap */
+        :root {
+            --primary-dark: #2a1b3d;
+            --primary-purple: #4a2c6d;
+            --gold-accent: #d4af37;
+            --soft-cream: #fef9e6;
+            --text-dark: #2c2c2c;
+            --bg-light: #faf7f2;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+        }
+        
+        /* Navbar personalizada */
+        .navbar-custom {
+            background-color: var(--primary-dark);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .navbar-custom .navbar-brand, 
+        .navbar-custom .nav-link {
+            color: #f5e9d3;
+            font-weight: 500;
+        }
+        .navbar-custom .nav-link:hover {
+            color: var(--gold-accent);
+        }
+        .navbar-custom .navbar-brand i {
+            color: var(--gold-accent);
+            margin-right: 8px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #3e2a4f 0%, #1f132e 100%);
+            color: white;
+            padding: 70px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "⚘";
+            font-size: 220px;
+            opacity: 0.05;
+            position: absolute;
+            bottom: -30px;
+            right: 10px;
+            font-family: monospace;
+            pointer-events: none;
+        }
+        .hero h1 {
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            font-size: 3rem;
+        }
+        .hero .highlight {
+            color: var(--gold-accent);
+            border-bottom: 2px solid var(--gold-accent);
+            display: inline-block;
+        }
+        .hero .btn-gold {
+            background-color: var(--gold-accent);
+            color: var(--primary-dark);
+            font-weight: bold;
+            border-radius: 40px;
+            padding: 10px 28px;
+            transition: 0.3s;
+        }
+        .hero .btn-gold:hover {
+            background-color: #c2a131;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+        }
+        
+        /* cards e ícones */
+        .card-icon {
+            font-size: 2.2rem;
+            color: var(--primary-purple);
+            margin-bottom: 1rem;
+        }
+        .card-hover {
+            transition: all 0.2s ease-in-out;
+            border: none;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.15);
+            border-bottom: 3px solid var(--gold-accent);
+        }
+        .section-title {
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2.5rem;
+            color: var(--primary-dark);
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70px;
+            height: 3px;
+            background: var(--gold-accent);
+        }
+        .info-box {
+            background: white;
+            border-radius: 24px;
+            padding: 1.8rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            height: 100%;
+            transition: 0.2s;
+        }
+        .info-box i {
+            font-size: 2rem;
+            color: var(--gold-accent);
+            background: #f2e9d0;
+            padding: 12px;
+            border-radius: 60px;
+            width: 55px;
+            text-align: center;
+        }
+        .btn-outline-custom {
+            border: 2px solid var(--primary-purple);
+            color: var(--primary-purple);
+            border-radius: 40px;
+            padding: 8px 28px;
+            font-weight: 600;
+        }
+        .btn-outline-custom:hover {
+            background-color: var(--primary-purple);
+            color: white;
+        }
+        footer {
+            background-color: #1e162b;
+            color: #cccbcb;
+        }
+        footer a {
+            color: var(--gold-accent);
+            text-decoration: none;
+        }
+        .fab, .fas {
+            transition: transform 0.2s;
+        }
+        .fab:hover, .fas:hover {
+            transform: scale(1.1);
+            color: var(--gold-accent);
+        }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50px;
+            padding: 12px 20px;
+            font-weight: bold;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+            z-index: 100;
+            text-decoration: none;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+        .whatsapp-float:hover {
+            background-color: #20b359;
+            transform: scale(1.02);
+            color: white;
+        }
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .whatsapp-float {
+                padding: 8px 14px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
 
+    <!-- NAVBAR BOOTSTRAP -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-tshirt"></i> Niazi Chohfi Têxtil
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#produtos">Tecidos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO / INÍCIO -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <span class="badge bg-warning text-dark mb-3 py-2 px-3 rounded-pill"><i class="fas fa-store"></i>  Tradição desde 2013</span>
+                    <h1 class="display-4 fw-bold">Tecidos com <span class="highlight">qualidade e elegância</span> para seus projetos</h1>
+                    <p class="lead mt-3 opacity-75">Referência no comércio varejista de tecidos em São Paulo. Variedade, preço justo e atendimento especializado para moda, decoração e artesanato.</p>
+                    <a href="#contato" class="btn btn-gold mt-2 me-3"><i class="fas fa-phone-alt me-2"></i>Fale com a gente</a>
+                    <a href="#produtos" class="btn btn-outline-light mt-2"><i class="fas fa-arrow-right"></i> Conheça nossos tecidos</a>
+                </div>
+                <div class="col-lg-5 text-center text-lg-end">
+                    <i class="fas fa-cut fa-5x" style="color: #d4af37; background: rgba(255,255,240,0.1); padding: 20px; border-radius: 60px;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFO DESTAQUE COM CNPJ E DADOS RÁPIDOS -->
+    <div class="container mt-4">
+        <div class="row g-3 justify-content-center">
+            <div class="col-md-4 col-sm-6">
+                <div class="info-box d-flex align-items-center gap-3">
+                    <i class="fas fa-building"></i>
+                    <div><strong>Razão Social</strong><br>Niazi Chohfi Textil Ltda.</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="info-box d-flex align-items-center gap-3">
+                    <i class="fas fa-calendar-check"></i>
+                    <div><strong>Situação Cadastral</strong><br>Ativa · 08/01/2013</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="info-box d-flex align-items-center gap-3">
+                    <i class="fas fa-id-card"></i>
+                    <div><strong>CNPJ</strong><br>06.976.612/0005-24</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO SOBRE -->
+    <section id="sobre" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Nossa história <i class="fas fa-thread ms-2"></i></h2>
+                <p class="fs-5 text-secondary w-75 mx-auto">Há mais de uma década oferecendo tecidos de primeira linha, unindo tradição e inovação no coração da Mooca.</p>
+            </div>
+            <div class="row g-5 align-items-center">
+                <div class="col-md-6">
+                    <img src="https://placehold.co/600x400/f3ecd8/4a2c6d?text=Tecidos+Premium" alt="Tecidos variados" class="img-fluid rounded-4 shadow-lg" style="object-fit: cover; width: 100%;">
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-4">
+                        <i class="fas fa-map-marker-alt fs-1 me-2" style="color: var(--gold-accent);"></i>
+                        <h3 class="d-inline-block">Localização estratégica</h3>
+                    </div>
+                    <p><strong>Rua Cadiriri, 629 - Parque da Mooca, São Paulo - SP, 03109-040</strong><br>Fácil acesso e estrutura completa para receber clientes de toda região metropolitana.</p>
+                    <div class="row mt-4">
+                        <div class="col-6"><i class="fas fa-check-circle text-success"></i> Mais de 500 tipos de tecidos</div>
+                        <div class="col-6"><i class="fas fa-check-circle text-success"></i> Malhas, linho, algodão, seda</div>
+                        <div class="col-6"><i class="fas fa-check-circle text-success"></i> Venda por metro e atacado</div>
+                        <div class="col-6"><i class="fas fa-check-circle text-success"></i> Entrega rápida na capital</div>
+                    </div>
+                    <a href="#contato" class="btn btn-outline-custom mt-4"><i class="fas fa-store"></i> Visite nossa loja</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO PRODUTOS / CATEGORIAS COM ÍCONES -->
+    <section id="produtos" class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title" style="left: 0; right: 0; margin: 0 auto 2.5rem auto;">Nossos Tecidos <i class="fas fa-ribbon"></i></h2>
+                <p class="mb-5 text-muted">Qualidade que aquece, veste e encanta. Perfeitos para confecção e artesanato.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="card card-hover text-center p-4 h-100">
+                        <div class="card-icon"><i class="fas fa-leaf"></i></div>
+                        <h5>Algodão Premium</h5>
+                        <p class="text-secondary">Macio, respirável, ideal para moda infantil e roupas do dia a dia.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="card card-hover text-center p-4 h-100">
+                        <div class="card-icon"><i class="fas fa-feather-alt"></i></div>
+                        <h5>Linho Natural</h5>
+                        <p class="text-secondary">Elegante e fresco, perfeito para looks de verão e decoração rústica.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="card card-hover text-center p-4 h-100">
+                        <div class="card-icon"><i class="fas fa-cloud-sun"></i></div>
+                        <h5>Malhas & Tricoline</h5>
+                        <p class="text-secondary">Alta elasticidade e conforto, ampla variedade de estampas.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="card card-hover text-center p-4 h-100">
+                        <div class="card-icon"><i class="fas fa-gem"></i></div>
+                        <h5>Seda & Cetim</h5>
+                        <p class="text-secondary">Luxo e brilho para ocasiões especiais, lingerie e vestidos.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <p class="fst-italic bg-light p-3 rounded-pill d-inline-block px-4"><i class="fas fa-tags me-2"></i> Descontos especiais para compras acima de 10 metros.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FRASES E VALORES -->
+    <div class="container py-4">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="d-flex flex-column align-items-center text-center p-4">
+                    <i class="fas fa-quote-left fa-2x mb-3" style="color: var(--gold-accent);"></i>
+                    <p class="fs-5">"Transformando fios em estilo, há 12 anos tecendo sonhos."</p>
+                    <span class="badge bg-secondary">Missão</span>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex flex-column align-items-center text-center p-4">
+                    <i class="fas fa-eye fa-2x mb-3" style="color: var(--gold-accent);"></i>
+                    <p class="fs-5">"Ser referência em tecidos de qualidade com atendimento acolhedor e preços justos."</p>
+                    <span class="badge bg-secondary">Visão</span>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex flex-column align-items-center text-center p-4">
+                    <i class="fas fa-heart fa-2x mb-3" style="color: var(--gold-accent);"></i>
+                    <p class="fs-5">"Compromisso, variedade e paixão pelo universo têxtil."</p>
+                    <span class="badge bg-secondary">Valores</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO CONTATO + INFORMAÇÕES COMPLETAS -->
+    <section id="contato" class="py-5" style="background: #f1ede5;">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-5">
+                    <h2 class="section-title mb-4">Fale conosco</h2>
+                    <p class="lead">Estamos prontos para atender você, seja para retirada no balcão, orçamentos ou suporte.</p>
+                    <div class="mt-4">
+                        <div class="mb-4 d-flex align-items-center gap-3">
+                            <i class="fas fa-phone-alt fa-fw fa-2x" style="color: var(--primary-purple);"></i>
+                            <div><strong>Telefone / WhatsApp</strong><br>(11) 3312-3312</div>
+                        </div>
+                        <div class="mb-4 d-flex align-items-center gap-3">
+                            <i class="fas fa-envelope fa-fw fa-2x" style="color: var(--primary-purple);"></i>
+                            <div><strong>E-mail comercial</strong><br>contato@niazichohfitextil.com.br</div>
+                        </div>
+                        <div class="mb-4 d-flex align-items-center gap-3">
+                            <i class="fas fa-clock fa-fw fa-2x" style="color: var(--primary-purple);"></i>
+                            <div><strong>Horário de funcionamento</strong><br>Segunda a Sexta: 8h às 18h | Sábado: 8h às 13h</div>
+                        </div>
+                        <div class="mb-4 d-flex align-items-start gap-3">
+                            <i class="fas fa-location-dot fa-fw fa-2x" style="color: var(--primary-purple);"></i>
+                            <div><strong>Endereço completo</strong><br>Rua Cadiriri, 629 - Parque da Mooca, São Paulo - SP, CEP: 03109-040</div>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <a href="https://wa.me/551133123312?text=Olá! Gostaria de informações sobre tecidos." target="_blank" class="btn btn-success rounded-pill px-4"><i class="fab fa-whatsapp me-2"></i> Chamar no WhatsApp</a>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="info-box bg-white p-4 rounded-4 shadow-sm">
+                        <h4 class="mb-3"><i class="fas fa-paper-plane"></i> Envie uma mensagem</h4>
+                        <form action="#" method="post">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Nome completo</label>
+                                    <input type="text" class="form-control" placeholder="Seu nome">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">E-mail</label>
+                                    <input type="email" class="form-control" placeholder="seuemail@exemplo.com">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Assunto</label>
+                                    <input type="text" class="form-control" placeholder="Ex: Cotação de tecidos">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Mensagem</label>
+                                    <textarea class="form-control" rows="4" placeholder="Gostaria de saber sobre os tipos de tecido..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="button" class="btn btn-primary" style="background-color: var(--primary-purple); border: none;">Enviar mensagem <i class="fas fa-arrow-right"></i></button>
+                                    <p class="small text-muted mt-2">Simulação de formulário – resposta via WhatsApp/telefone rapidamente.</p>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAPA ILUSTRATIVO (Embed simbólico da região) -->
+    <div class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <div class="rounded-4 overflow-hidden shadow">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.881339423623!2d-46.589257!3d-23.572738!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce5f5c5a7b5b5b%3A0x0!2sRua%20Cadiriri%2C%20629%20-%20Parque%20da%20Mooca%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2003109-040!5e0!3m2!1spt-BR!2sbr!4v1680000000000!5m2!1spt-BR!2sbr" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <p class="text-center mt-2 text-secondary"><i class="fas fa-location-arrow"></i> Rua Cadiriri, 629 – Parque da Mooca. Venha nos visitar!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER COMPLETO -->
+    <footer class="pt-5 pb-4">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-md-4">
+                    <h5><i class="fas fa-tshirt me-2"></i>Niazi Chohfi Têxtil</h5>
+                    <p class="small text-white-50">Comércio varejista de tecidos com tradição e credibilidade. Oferecemos os melhores materiais para moda e decoração.</p>
+                    <div>
+                        <span class="badge bg-gold text-dark" style="background: #d4af37;">CNPJ: 06.976.612/0005-24</span>
+                        <p class="mt-2 small">Situação cadastral: Ativa desde 08/01/2013</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5>Links úteis</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#inicio" class="text-white-50 text-decoration-none">Início</a></li>
+                        <li class="mt-2"><a href="#sobre" class="text-white-50 text-decoration-none">Sobre a empresa</a></li>
+                        <li class="mt-2"><a href="#produtos" class="text-white-50 text-decoration-none">Catálogo de tecidos</a></li>
+                        <li class="mt-2"><a href="#contato" class="text-white-50 text-decoration-none">Contato e endereço</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Atendimento</h5>
+                    <p><i class="fas fa-phone-alt me-2"></i> (11) 3312-3312<br>
+                    <i class="fab fa-whatsapp me-2"></i> (11) 3312-3312<br>
+                    <i class="fas fa-envelope me-2"></i> sac@niazichohfi.com.br</p>
+                    <div class="mt-3">
+                        <a href="#" class="text-white-50 me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white-50 me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="#" class="text-white-50"><i class="fab fa-pinterest-p fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 opacity-25">
+            <div class="text-center small text-white-50">
+                © 2026 Niazi Chohfi Textil Ltda. - Qualidade que tece conexões. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão flutuante WhatsApp -->
+    <a href="https://wa.me/551133123312?text=Olá! Gostaria de saber mais sobre os tecidos" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp fa-lg"></i> Atendimento rápido
+    </a>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- pequeno script para hover suave e comportamento de links -->
+    <script>
+        // Suavização para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === "#" || targetId === "") return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
